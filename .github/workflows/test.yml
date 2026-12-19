@@ -1,28 +1,41 @@
-name: build-test
+name: Test
 
 on:
   pull_request:
-    branches: [ "main" ]
+  push:
+    branches:
+      - main
   workflow_dispatch:
+  workflow_call:
+    inputs:
+      ref:
+        description: Git ref to test, empty means the event default
+        required: false
+        type: string
+        default: ""
 
-permissions:
-  contents: read
+permissions: {}
 
 concurrency:
-  group: pr-${{ github.ref }}
+  group: test-${{ inputs.ref || github.ref }}
   cancel-in-progress: true
 
 jobs:
   build-test:
-    runs-on: ubuntu-latest
+    name: Build and test
+    runs-on: ubuntu-26.04
     timeout-minutes: 15
-
+    permissions:
+      contents: read
     steps:
       - name: Checkout
-        uses: actions/checkout@v7
+        uses: actions/checkout@v7.0.1
+        with:
+          ref: ${{ inputs.ref }}
+          persist-credentials: false
 
       - name: Set up Go
-        uses: actions/setup-go@v7
+        uses: actions/setup-go@v7.1.0
         with:
           go-version-file: go.mod
           cache: true
@@ -43,9 +56,3 @@ jobs:
 
       - name: Build
         run: make build-exporter
-
-      - name: Set up Docker Buildx
-        uses: docker/setup-buildx-action@v4
-
-      - name: Docker build
-        run: make docker-build-exporter
