@@ -5,8 +5,8 @@ import (
 	"log/slog"
 	"time"
 
-	"github.com/j-dumbell/go-qbittorrent/pkg/transmission"
 	"github.com/prometheus/client_golang/prometheus"
+	"github.com/szpaczyna/transmission-exporter/pkg/transmission"
 )
 
 // Exporter implements prometheus.Collector
