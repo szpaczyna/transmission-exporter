@@ -1,6 +1,6 @@
 # Transmission Exporter
 
-![Build](https://github.com/szpaczyna/transmission-exporter/actions/workflows/build-test.yml/badge.svg)
+![Build](https://github.com/szpaczyna/transmission-exporter/actions/workflows/continuous-integration.yml/badge.svg)
 ![License](https://img.shields.io/github/license/szpaczyna/transmission-exporter)
 ![Go version](https://img.shields.io/github/go-mod/go-version/szpaczyna/transmission-exporter)
 
