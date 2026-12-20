@@ -1,3 +1,5 @@
+.DEFAULT_GOAL := build-exporter
+
 start-exporter:
 	TRANSMISSION_HOST=http://localhost:9091 \
 	TRANSMISSION_USER=admin \
