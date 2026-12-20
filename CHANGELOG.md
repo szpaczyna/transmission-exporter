@@ -1,5 +1,30 @@
 # Changelog
 
+## [1.0.4](https://github.com/szpaczyna/transmission-exporter/compare/v1.0.3...v1.0.4) (2026-12-20)
+
+
+### Bug Fixes
+
+* **deps:** update alpine docker tag to v3.25 ([#23](https://github.com/szpaczyna/transmission-exporter/issues/23)) ([a15f288](https://github.com/szpaczyna/transmission-exporter/commit/a15f2881ac653b68f1fb9fd9c24448fccc1b6dee))
+* **deps:** update golang docker tag to v1.27.5 ([#22](https://github.com/szpaczyna/transmission-exporter/issues/22)) ([187cf2a](https://github.com/szpaczyna/transmission-exporter/commit/187cf2ad0ac1bb30e4fe23a16a60840b67f5d705))
+* make build-exporter the default make target ([#27](https://github.com/szpaczyna/transmission-exporter/issues/27)) ([1fae40b](https://github.com/szpaczyna/transmission-exporter/commit/1fae40baf04e8bd97240d4bacffd00d256d7161c))
+* use the repository module path and drop the duplicate Dockerfile ([#25](https://github.com/szpaczyna/transmission-exporter/issues/25)) ([a739d43](https://github.com/szpaczyna/transmission-exporter/commit/a739d4359037c6b385883d6115c0855bbc8ef29f))
+
+
+### Miscellaneous
+
+* add Buy Me a Coffee funding link and badge ([#28](https://github.com/szpaczyna/transmission-exporter/issues/28)) ([fc28ed0](https://github.com/szpaczyna/transmission-exporter/commit/fc28ed055d7f880d5d81f5cb83fb93d3e8293639))
+
+
+### CI/CD
+
+* unify release-please, tests, and Renovate patch labels ([#21](https://github.com/szpaczyna/transmission-exporter/issues/21)) ([0d2094b](https://github.com/szpaczyna/transmission-exporter/commit/0d2094bde1819a3386f7729ce79148d9b6d8efe5))
+
+
+### Documentation
+
+* add AGENTS.md ([#26](https://github.com/szpaczyna/transmission-exporter/issues/26)) ([5427ad6](https://github.com/szpaczyna/transmission-exporter/commit/5427ad6d1dcc30fc8c80fbe8d4e03a02f1e1ccb5))
+
 ## [1.0.3](https://github.com/szpaczyna/transmission-exporter/compare/v1.0.2...v1.0.3) (2026-11-21)
 
 
