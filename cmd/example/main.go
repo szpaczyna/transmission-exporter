@@ -4,7 +4,7 @@ import (
 	"context"
 	"fmt"
 
-	"github.com/j-dumbell/go-qbittorrent/pkg/transmission"
+	"github.com/szpaczyna/transmission-exporter/pkg/transmission"
 )
 
 func main() {

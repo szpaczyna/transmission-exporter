@@ -12,8 +12,8 @@ import (
 	"syscall"
 	"time"
 
-	"github.com/j-dumbell/go-qbittorrent/internal/exporter"
-	"github.com/j-dumbell/go-qbittorrent/pkg/transmission"
+	"github.com/szpaczyna/transmission-exporter/internal/exporter"
+	"github.com/szpaczyna/transmission-exporter/pkg/transmission"
 	"github.com/prometheus/client_golang/prometheus"
 	"github.com/prometheus/client_golang/prometheus/promhttp"
 )

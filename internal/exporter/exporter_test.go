@@ -6,7 +6,7 @@ import (
 	"log/slog"
 	"testing"
 
-	"github.com/j-dumbell/go-qbittorrent/pkg/transmission"
+	"github.com/szpaczyna/transmission-exporter/pkg/transmission"
 	"github.com/prometheus/client_golang/prometheus"
 	promclient "github.com/prometheus/client_model/go"
 	"github.com/stretchr/testify/assert"

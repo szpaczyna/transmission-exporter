@@ -1,4 +1,4 @@
-module github.com/j-dumbell/go-qbittorrent
+module github.com/szpaczyna/transmission-exporter
 
 go 1.26.0
 

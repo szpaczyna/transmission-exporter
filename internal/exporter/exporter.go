@@ -5,7 +5,7 @@ import (
 	"log/slog"
 	"time"
 
-	"github.com/j-dumbell/go-qbittorrent/pkg/transmission"
+	"github.com/szpaczyna/transmission-exporter/pkg/transmission"
 	"github.com/prometheus/client_golang/prometheus"
 )
 
