@@ -3,6 +3,7 @@
 ![Build](https://github.com/szpaczyna/transmission-exporter/actions/workflows/continuous-integration.yml/badge.svg)
 ![License](https://img.shields.io/github/license/szpaczyna/transmission-exporter)
 ![Go version](https://img.shields.io/github/go-mod/go-version/szpaczyna/transmission-exporter)
+[![Buy Me a Coffee](https://img.shields.io/badge/Buy%20Me%20a%20Coffee-shpaq-FFDD00?logo=buymeacoffee&logoColor=black)](https://buymeacoffee.com/shpaq)
 
 A Prometheus exporter for the [Transmission](https://transmissionbt.com/) bittorrent client, written in Go. This exporter collects metrics from Transmission's RPC API and exposes them in Prometheus format for monitoring and alerting.
 
