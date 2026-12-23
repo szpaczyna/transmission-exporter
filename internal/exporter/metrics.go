@@ -169,7 +169,7 @@ var torrentLevelDescConfigs = []descConfig{
 	},
 	{
 		Metric:         metricNameTorrentInfo,
-		Help:           "Static information about a Transmission torrent. Always has value 1. Use this metric to join with other torrent-level metrics using the torrent_hash and torrent_name labels.",
+		Help:           "Static information about a Transmission torrent. Always has value 1. Use this metric to join with other torrent-level metrics using the hash and name labels.",
 		VariableLabels: []string{hashLabel, nameLabel},
 	},
 }

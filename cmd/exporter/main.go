@@ -118,6 +118,9 @@ func getEnv(envName string) (string, error) {
 	if !ok {
 		return "", fmt.Errorf("missing required environment variable '%s'", envName)
 	}
+	if strings.TrimSpace(envValue) == "" {
+		return "", fmt.Errorf("required environment variable '%s' is empty", envName)
+	}
 	return envValue, nil
 }
 

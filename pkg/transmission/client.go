@@ -37,21 +37,6 @@ type RequestWithParams[T any] struct {
 	Arguments T      `json:"arguments,omitempty"`
 }
 
-type ErrorData[T any] struct {
-	ErrorString string `json:"errorString"`
-	Result      T      `json:"result"`
-}
-
-type ResponseError[T any] struct {
-	Code    int          `json:"code"`
-	Message string       `json:"message"`
-	Data    ErrorData[T] `json:"data"`
-}
-
-func (re ResponseError[T]) Error() string {
-	return fmt.Sprintf("response code: %d, message: %s", re.Code, re.Message)
-}
-
 type Response[R any] struct {
 	Arguments R      `json:"arguments"`
 	Result    string `json:"result"`
@@ -91,10 +76,12 @@ func (c *Client) doRequest(ctx context.Context, body io.Reader) (*http.Response,
 
 	req.Header.Set("Accept", "application/json")
 	req.SetBasicAuth(c.user, c.password)
-	if c.sessionID != "" {
-		c.mutex.RLock()
-		req.Header.Set(sessionIDHeader, c.sessionID)
-		c.mutex.RUnlock()
+
+	c.mutex.RLock()
+	sessionID := c.sessionID
+	c.mutex.RUnlock()
+	if sessionID != "" {
+		req.Header.Set(sessionIDHeader, sessionID)
 	}
 
 	resp, err := c.httpClient.Do(req)
@@ -150,10 +137,6 @@ func (c *Client) post(ctx context.Context, body any, dst any) error {
 	// 	return err
 	// }
 	// fmt.Println(string(bytes))
-
-	if dst == nil {
-		return nil
-	}
 
 	if err := json.NewDecoder(resp.Body).Decode(dst); err != nil {
 		return fmt.Errorf("error decoding response body: %w", err)

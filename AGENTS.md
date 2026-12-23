@@ -2,7 +2,7 @@ Go Prometheus exporter for the Transmission RPC, with a Grafana dashboard and a 
 
 ## Repository layout
 
-- `cmd/exporter`: exporter entrypoint. `cmd/example`: sample use of the RPC client.
+- `cmd/exporter`: exporter entrypoint.
 - `internal/exporter`: collector and metric definitions (`metrics.go`).
 - `pkg/transmission`: Transmission RPC client.
 - `grafana/dashboards`: dashboard JSON. `grafana/provisioning`: datasource and dashboard provisioning.
