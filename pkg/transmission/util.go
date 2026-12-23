@@ -1,9 +1,6 @@
 package transmission
 
 import (
-	"encoding/base64"
-	"fmt"
-	"os"
 	"reflect"
 	"strings"
 )
@@ -63,12 +60,4 @@ func collectJSONFields(t reflect.Type, out *[]string) {
 
 		*out = append(*out, name)
 	}
-}
-
-func TorrentBase64(filename string) (string, error) {
-	contents, err := os.ReadFile(filename)
-	if err != nil {
-		return "", fmt.Errorf("error reading torrent file: %w", err)
-	}
-	return base64.StdEncoding.EncodeToString(contents), nil
 }

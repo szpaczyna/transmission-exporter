@@ -6,10 +6,7 @@ import (
 )
 
 // TorrentIDs identifies torrents in many methods.
-// It should not be instantiated directly, instead use one of:
-//   - NewTorrentIDs
-//   - AllTorrents
-//   - RecentlyActiveTorrents
+// It should not be instantiated directly, instead use AllTorrents.
 type TorrentIDs struct {
 	ids any
 }
@@ -18,94 +15,8 @@ func (t TorrentIDs) MarshalJSON() ([]byte, error) {
 	return json.Marshal(t.ids)
 }
 
-// NewTorrentIDs accepts string torrent hashes or integer torrent IDs.
-func NewTorrentIDs(ids ...any) *TorrentIDs {
-	return &TorrentIDs{ids: ids}
-}
-
-var (
-	// AllTorrents returns all torrents.
-	AllTorrents *TorrentIDs = nil
-
-	// RecentlyActiveTorrents returns all recently active torrents.
-	RecentlyActiveTorrents = &TorrentIDs{ids: "recently-active"}
-)
-
-type torrentIDsArgs struct {
-	IDs *TorrentIDs `json:"ids,omitempty"`
-}
-
-func (c *Client) TorrentStart(ctx context.Context, ids *TorrentIDs) error {
-	_, err := postWithArgs[torrentIDsArgs, any](ctx, c, "torrent-start", torrentIDsArgs{ids})
-	return err
-}
-
-func (c *Client) TorrentStartNow(ctx context.Context, ids *TorrentIDs) error {
-	_, err := postWithArgs[torrentIDsArgs, any](ctx, c, "torrent-start-now", torrentIDsArgs{ids})
-	return err
-}
-
-func (c *Client) TorrentStop(ctx context.Context, ids *TorrentIDs) error {
-	_, err := postWithArgs[torrentIDsArgs, any](ctx, c, "torrent-stop", torrentIDsArgs{ids})
-	return err
-}
-
-func (c *Client) TorrentVerify(ctx context.Context, ids *TorrentIDs) error {
-	_, err := postWithArgs[torrentIDsArgs, any](ctx, c, "torrent-verify", torrentIDsArgs{ids})
-	return err
-}
-
-func (c *Client) TorrentReannounce(ctx context.Context, ids *TorrentIDs) error {
-	_, err := postWithArgs[torrentIDsArgs, any](ctx, c, "torrent-reannounce", torrentIDsArgs{ids})
-	return err
-}
-
-// TorrentSetArgs represents the "arguments" object for the "torrent-set" RPC
-// method in the Transmission API.
-type TorrentSetArgs struct {
-	// General per-torrent limits / properties
-	BandwidthPriority   *int  `json:"bandwidthPriority,omitempty"`   // tr_priority_t
-	DownloadLimit       *int  `json:"downloadLimit,omitempty"`       // KB/s
-	DownloadLimited     *bool `json:"downloadLimited,omitempty"`     // honor DownloadLimit
-	HonorsSessionLimits *bool `json:"honorsSessionLimits,omitempty"` // honor session limits
-	PeerLimit           *int  `json:"peer-limit,omitempty"`          // max peers
-	QueuePosition       *int  `json:"queuePosition,omitempty"`       // 0..n-1
-
-	// Per-torrent seeding rules
-	SeedIdleLimit  *int     `json:"seedIdleLimit,omitempty"`  // minutes
-	SeedIdleMode   *int     `json:"seedIdleMode,omitempty"`   // see tr_idlelimit
-	SeedRatioLimit *float64 `json:"seedRatioLimit,omitempty"` // ratio
-	SeedRatioMode  *int     `json:"seedRatioMode,omitempty"`  // see tr_ratiolimit
-
-	// File selection and priorities
-	FilesWanted    []int `json:"files-wanted,omitempty"`    // file indices
-	FilesUnwanted  []int `json:"files-unwanted,omitempty"`  // file indices
-	PriorityHigh   []int `json:"priority-high,omitempty"`   // file indices
-	PriorityLow    []int `json:"priority-low,omitempty"`    // file indices
-	PriorityNormal []int `json:"priority-normal,omitempty"` // file indices
-
-	// Location
-	Location *string `json:"location,omitempty"` // new content location
-
-	// Trackers
-	TrackerAdd     []string        `json:"trackerAdd,omitempty"`     // announce URLs
-	TrackerRemove  []int           `json:"trackerRemove,omitempty"`  // tracker IDs
-	TrackerReplace [][]interface{} `json:"trackerReplace,omitempty"` // [ [id, url], ... ]
-
-	// Target torrents (ids follows the usual Transmission rules:
-	// single id, list of ids/hashStrings, or "recently-active")
-	// To support mixed ints/strings, we use []interface{}.
-	Ids []interface{} `json:"ids,omitempty"`
-
-	// Per-torrent speed limits
-	UploadLimit   *int  `json:"uploadLimit,omitempty"`   // KB/s
-	UploadLimited *bool `json:"uploadLimited,omitempty"` // honor UploadLimit
-}
-
-func (c *Client) TorrentSet(ctx context.Context, args TorrentSetArgs) error {
-	_, err := postWithArgs[TorrentSetArgs, any](ctx, c, "torrent-set", args)
-	return err
-}
+// AllTorrents returns all torrents.
+var AllTorrents *TorrentIDs = nil
 
 type torrentGetArgs struct {
 	IDs    *TorrentIDs `json:"ids,omitempty"`
@@ -331,74 +242,4 @@ func (c *Client) TorrentGet(ctx context.Context, args TorrentGetArgs) (*TorrentG
 		Format: "object",
 	}
 	return postWithArgs[torrentGetArgs, TorrentGetResult](ctx, c, "torrent-get", params)
-}
-
-type TorrentAddArgs struct {
-	// Filename or MetaInfo must be set
-	Filename *string `json:"filename,omitempty"`
-	MetaInfo *string `json:"metainfo,omitempty"`
-
-	Cookies           *string `json:"cookies,omitempty"`
-	DownloadDir       *string `json:"download_dir,omitempty"`
-	Paused            *bool   `json:"paused,omitempty"`
-	PeerLimit         *int64  `json:"peer_limit,omitempty"`
-	BandwidthPriority *int64  `json:"bandwidth_priority,omitempty"`
-	FilesWanted       []int64 `json:"files_wanted,omitempty"`
-	FilesUnwanted     []int64 `json:"files_unwanted,omitempty"`
-	PriorityHigh      []int64 `json:"priority_high,omitempty"`
-	PriorityLow       []int64 `json:"priority_low,omitempty"`
-	PriorityNormal    []int64 `json:"priority_normal,omitempty"`
-}
-
-type TorrentAddResult struct {
-	TorrentAdded      *TorrentInfo `json:"torrent-added,omitempty"`
-	TorrentDuplicated *TorrentInfo `json:"torrent-duplicate,omitempty"`
-}
-
-type TorrentInfo struct {
-	ID         int64  `json:"id,omitempty"`
-	Name       string `json:"name,omitempty"`
-	HashString string `json:"hashString,omitempty"`
-}
-
-func (c *Client) TorrentAdd(ctx context.Context, args TorrentAddArgs) (*TorrentAddResult, error) {
-	return postWithArgs[TorrentAddArgs, TorrentAddResult](ctx, c, "torrent-add", args)
-}
-
-type TorrentRemoveArgs struct {
-	IDs             *TorrentIDs `json:"ids,omitempty"`
-	DeleteLocalData bool        `json:"delete_local_data"`
-}
-
-func (c *Client) TorrentRemove(ctx context.Context, args TorrentRemoveArgs) error {
-	_, err := postWithArgs[TorrentRemoveArgs, any](ctx, c, "torrent-remove", args)
-	return err
-}
-
-type TorrentSetLocationArgs struct {
-	IDs      *TorrentIDs `json:"ids,omitempty"`
-	Location string      `json:"location"`
-	Move     bool        `json:"move"`
-}
-
-func (c *Client) TorrentSetLocation(ctx context.Context, args TorrentSetLocationArgs) error {
-	_, err := postWithArgs[TorrentSetLocationArgs, any](ctx, c, "torrent-set-location", args)
-	return err
-}
-
-type TorrentRenamePathArgs struct {
-	// IDs must be exactly 1 torrent
-	IDs  *TorrentIDs `json:"ids,omitempty"`
-	Path string      `json:"path"`
-	Name bool        `json:"name"`
-}
-
-type TorrentRenamePathResult struct {
-	ID   int64  `json:"id"`
-	Path string `json:"path"`
-	Name bool   `json:"name"`
-}
-
-func (c *Client) TorrentRenamePath(ctx context.Context, args TorrentRenamePathArgs) (*TorrentRenamePathResult, error) {
-	return postWithArgs[TorrentRenamePathArgs, TorrentRenamePathResult](ctx, c, "torrent-rename-path", args)
 }

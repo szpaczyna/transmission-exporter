@@ -37,21 +37,6 @@ type RequestWithParams[T any] struct {
 	Arguments T      `json:"arguments,omitempty"`
 }
 
-type ErrorData[T any] struct {
-	ErrorString string `json:"errorString"`
-	Result      T      `json:"result"`
-}
-
-type ResponseError[T any] struct {
-	Code    int          `json:"code"`
-	Message string       `json:"message"`
-	Data    ErrorData[T] `json:"data"`
-}
-
-func (re ResponseError[T]) Error() string {
-	return fmt.Sprintf("response code: %d, message: %s", re.Code, re.Message)
-}
-
 type Response[R any] struct {
 	Arguments R      `json:"arguments"`
 	Result    string `json:"result"`
