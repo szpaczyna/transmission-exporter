@@ -26,6 +26,28 @@ func New(transmissionClient TransmissionClient, logger *slog.Logger, exportTorre
 	return &Exporter{transmissionClient: transmissionClient, logger: logger, exportTorrentLevelMetrics: exportTorrentLevelMetrics}
 }
 
+// torrentFields are the torrent fields Collect emits; requesting more would
+// make Transmission serialize heavy payloads (pieces, peers, files) per scrape.
+var torrentFields = []string{
+	"hashString",
+	"name",
+	"status",
+	"rateDownload",
+	"rateUpload",
+	"totalSize",
+	"sizeWhenDone",
+	"leftUntilDone",
+	"downloadedEver",
+	"uploadedEver",
+	"corruptEver",
+	"peersConnected",
+	"peersSendingToUs",
+	"peersGettingFromUs",
+	"webseedsSendingToUs",
+	"secondsDownloading",
+	"secondsSeeding",
+}
+
 func (e *Exporter) Describe(ch chan<- *prometheus.Desc) {
 	for _, desc := range globalDescs {
 		ch <- desc
@@ -108,7 +130,7 @@ func (e *Exporter) Collect(ch chan<- prometheus.Metric) {
 
 	torrentGetResult, err := e.transmissionClient.TorrentGet(ctx, transmission.TorrentGetArgs{
 		IDs:    transmission.AllTorrents,
-		Fields: transmission.AllTorrentFields,
+		Fields: torrentFields,
 	})
 	if err != nil {
 		e.logger.Error("error getting torrents from transmission API", "err", err)
