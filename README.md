@@ -22,7 +22,8 @@ The exporter always collects the following global metrics:
 | `transmission_sessions_total` | Counter | - | Total number of sessions since Transmission daemon started |
 | `transmission_upload_bytes_per_second` | Gauge | - | Current aggregated upload speed across all torrents in bytes per second |
 | `transmission_download_bytes_per_second` | Gauge | - | Current aggregated download speed across all torrents in bytes per second |
-| `transmission_torrents` | Gauge | `status` | Number of torrents grouped by status (e.g., "downloading", "seeding", "stopped") |
+| `transmission_torrents` | Gauge | `status` | Number of torrents grouped by status (e.g., "stopped", "download", "seed") |
+| `transmission_version_info` | Gauge | `version` | Transmission version information. Always has value 1. Use this metric to identify the Transmission version using the version label |
 
 ### Torrent-Level Metrics (Optional)
 
@@ -44,6 +45,7 @@ When enabled via `EXPORT_TORRENT_LEVEL_METRICS=true`, the exporter also collects
 | `transmission_torrent_webseeds_sending_to_us` | Gauge | `hash` | Current number of webseeds sending data to us for this torrent |
 | `transmission_torrent_seconds_downloading_total` | Counter | `hash` | Total number of seconds this torrent has spent downloading since it was added |
 | `transmission_torrent_seconds_seeding_total` | Counter | `hash` | Total number of seconds this torrent has spent seeding since it was added |
+| `transmission_torrent_status` | Gauge | `hash` | Current status of the torrent, expressed as an integer enum |
 | `transmission_torrent_info` | Gauge | `hash`, `name` | Static information about a Transmission torrent. Always has value 1. Use this metric to join with other torrent-level metrics using the torrent hash and name labels |
 
 ## Quick Start
