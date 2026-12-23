@@ -76,14 +76,6 @@ func (v Version) Sem() string {
 	return parts[0]
 }
 
-func (v Version) Hash() string {
-	parts := strings.Split(string(v), " ")
-	if len(parts) != 2 {
-		return ""
-	}
-	return parts[0]
-}
-
 type Units struct {
 	MemoryBytes int      `json:"memory-bytes"`
 	MemoryUnits []string `json:"memory-units"`
