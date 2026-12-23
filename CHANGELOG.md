@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.0.5](https://github.com/szpaczyna/transmission-exporter/compare/v1.0.4...v1.0.5) (2026-12-23)
+
+
+### Bug Fixes
+
+* resolve audit findings in RPC client, scrape payload and docs ([#29](https://github.com/szpaczyna/transmission-exporter/issues/29)) ([d79200c](https://github.com/szpaczyna/transmission-exporter/commit/d79200c210dd79514c5e8df411275f28f1d80338))
+
 ## [1.0.4](https://github.com/szpaczyna/transmission-exporter/compare/v1.0.3...v1.0.4) (2026-12-20)
 
 
