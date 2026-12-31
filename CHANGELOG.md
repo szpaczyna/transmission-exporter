@@ -1,5 +1,17 @@
 # Changelog
 
+## [1.0.6](https://github.com/szpaczyna/transmission-exporter/compare/v1.0.5...v1.0.6) (2026-12-31)
+
+
+### Bug Fixes
+
+* drop the redundant ca-certificates install from the image ([#31](https://github.com/szpaczyna/transmission-exporter/issues/31)) ([5b7957c](https://github.com/szpaczyna/transmission-exporter/commit/5b7957c817f3181ea9bdb3fea3aa61a7b7d730ac))
+
+
+### CI/CD
+
+* drop the no-op v prefix strip from the release version ([#33](https://github.com/szpaczyna/transmission-exporter/issues/33)) ([abadc07](https://github.com/szpaczyna/transmission-exporter/commit/abadc07397ff261a58ceee30d14b43614bef8365))
+
 ## [1.0.5](https://github.com/szpaczyna/transmission-exporter/compare/v1.0.4...v1.0.5) (2026-12-23)
 
 
